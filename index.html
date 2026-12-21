@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>명문가구사 | 좋은 가구에 두 번째 이야기를 담습니다</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Sans KR & Noto Serif KR Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Config for Custom Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F5',
+                        sand: '#F0EBE3',
+                        warmgray: '#E4DDD3',
+                        wood: '#8C6D46',
+                        'wood-dark': '#6E5332',
+                        charcoal: '#2C2A29',
+                        muted: '#6E6A66',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a refined look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CCC0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8C6D46;
+        }
+        /* Hide scrollbar for horizontal pill filters on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased overflow-x-hidden selection:bg-wood selection:text-white">
+
+    <!-- 상단 헤더 (Navigation) -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-warmgray transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- 상호명 / 로고 -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-charcoal text-ivory flex items-center justify-center shadow-sm group-hover:bg-wood transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"></path>
+                            <path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"></path>
+                            <path d="M4 18v2"></path>
+                            <path d="M20 18v2"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-tight leading-none text-charcoal">명문가구사</span>
+                        <span class="text-[10px] tracking-widest text-muted uppercase mt-0.5">Myeongmun Furniture</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 내비게이션 메뉴 -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+                    <a href="#about" class="hover:text-wood transition-colors">가구점 소개</a>
+                    <a href="#feeds" class="hover:text-wood transition-colors">블로그/당근 피드</a>
+                    <a href="#location" class="hover:text-wood transition-colors">매장 안내</a>
+                </nav>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <button id="mobile-menu-btn" aria-label="메뉴 열기" class="md:hidden p-2 rounded-lg text-charcoal hover:bg-sand transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-warmgray bg-ivory px-4 py-4 space-y-2 shadow-lg">
+            <a href="#about" class="block py-2 text-base font-medium text-charcoal hover:text-wood mobile-link">가구점 소개</a>
+            <a href="#feeds" class="block py-2 text-base font-medium text-charcoal hover:text-wood mobile-link">블로그/당근 피드</a>
+            <a href="#location" class="block py-2 text-base font-medium text-charcoal hover:text-wood mobile-link">매장 안내</a>
+        </div>
+    </header>
+
+    <!-- 가구점 소개 (About Us) 섹션 -->
+    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
+        <!-- 1. 브랜드 스토리 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-5 space-y-4">
+                <p class="text-xs font-semibold text-wood uppercase tracking-widest">About Myeongmun</p>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-charcoal leading-snug">
+                    선별된 중고 가구에<br>새로운 쓰임을 더하는 공간
+                </h2>
+                <div class="w-12 h-0.5 bg-wood rounded-full"></div>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-3xl border border-warmgray p-6 sm:p-8 shadow-sm space-y-4">
+                <p class="text-sm sm:text-base text-charcoal/90 leading-relaxed">
+                    <strong class="font-semibold text-charcoal">명문가구사</strong>는 단순히 오래된 가구를 되파는 곳이 아닙니다.
+                    좋은 자재와 단단한 만듦새를 가진 가구가 한 공간에서의 역할을 마치고 버려지지 않도록,
+                    전문가의 손길로 다시 가다듬어 다음 주인에게 이어주는 아카이브 쇼룸입니다.
+                </p>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                    우리는 과장된 미사여구 대신 <span class="text-charcoal font-medium">정직한 상태 고지</span>를 원칙으로 합니다.
+                    작은 생활 스크래치나 사용감까지 숨기지 않고 투명하게 안내하며,
+                    직접 쇼룸에 오시거나 네이버 블로그·당근 피드로 보시더라도 안심하고 선택하실 수 있도록 늘 진심을 다하고 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- 2. 명문가구사만의 4가지 핵심 강점 카드 -->
+        <div>
+            <div class="mb-8">
+                <p class="text-xs font-semibold text-wood uppercase tracking-widest mb-1.5">Our Promise</p>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">명문가구사를 믿고 찾는 4가지 이유</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- 강점 1 -->
+                <div class="bg-white rounded-2xl border border-warmgray p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sand text-wood flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-base text-charcoal">꼼꼼한 클리닝 및 검수</h4>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        입고 즉시 고온 스팀 살균, 습식 클리닝, 원목 오일링과 하드웨어 수평·기능 검수를 마칩니다.
+                    </p>
+                </div>
+
+                <!-- 강점 2 -->
+                <div class="bg-white rounded-2xl border border-warmgray p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sand text-wood flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-base text-charcoal">실측 사이즈 · 하자 투명 공개</h4>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        가로·세로·높이 정확한 실측 치수는 물론 미세한 스크래치와 사용감까지 클로즈업 사진으로 공개합니다.
+                    </p>
+                </div>
+
+                <!-- 강점 3 -->
+                <div class="bg-white rounded-2xl border border-warmgray p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sand text-wood flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-base text-charcoal">합리적인 가격과 빠른 회전율</h4>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        중간 유통을 줄여 합리적인 가격을 제안하며, 매주 수·토요일 새로운 매물이 꾸준히 업데이트됩니다.
+                    </p>
+                </div>
+
+                <!-- 강점 4 -->
+                <div class="bg-white rounded-2xl border border-warmgray p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sand text-wood flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-base text-charcoal">직접 픽업 및 용달 배송 연계</h4>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                        대구 북구 쇼룸 앞 무료 주차로 직접 픽업이 가능하며, 부피가 큰 가구는 안전한 용달·화물 배송을 연계해 드립니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 매장 공간 및 작업 과정 갤러리 -->
+        <div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                <div>
+                    <p class="text-xs font-semibold text-wood uppercase tracking-widest mb-1.5">Showroom &amp; Process</p>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">쇼룸 공간과 손질 과정</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-muted">언제든 편하게 방문해 실물 컨디션을 직접 확인해 보세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 갤러리 카드 1 -->
+                <article class="bg-white rounded-2xl border border-warmgray overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#EFE9DF] to-[#DFD3C3] overflow-hidden">
+                        <img src="https://placehold.co/600x450/EFE9DF/8C6D46?text=Showroom+1F" alt="명문가구사 1층 쇼룸 전경" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="text-[11px] font-semibold text-wood uppercase tracking-wider">01 · Showroom</span>
+                        <h4 class="font-semibold text-base text-charcoal">따뜻하고 아늑한 1층 쇼룸</h4>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            소파, 식탁, 원목 수납장 등을 실제 거실처럼 배치해 공간감과 색감을 편하게 비교하실 수 있습니다.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 갤러리 카드 2 -->
+                <article class="bg-white rounded-2xl border border-warmgray overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#E9ECE6] to-[#CFD6C8] overflow-hidden">
+                        <img src="https://placehold.co/600x450/E9ECE6/5A6B4F?text=Cleaning+%26+Care" alt="클리닝 및 원목 오일링 작업" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="text-[11px] font-semibold text-wood uppercase tracking-wider">02 · Restoration</span>
+                        <h4 class="font-semibold text-base text-charcoal">정성스러운 클리닝 &amp; 케어</h4>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            패브릭 스팀 살균부터 원목 가구 오일 마감, 레일·경첩 점검까지 출고 전 한 번 더 꼼꼼하게 손질합니다.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 갤러리 카드 3 -->
+                <article class="bg-white rounded-2xl border border-warmgray overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:col-span-2 lg:col-span-1">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-[#F0E9DE] to-[#DCCAB2] overflow-hidden">
+                        <img src="https://placehold.co/600x450/F0E9DE/6E5332?text=Inspection+%26+Delivery" alt="실측 검수 및 안전 출고" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <span class="text-[11px] font-semibold text-wood uppercase tracking-wider">03 · Delivery</span>
+                        <h4 class="font-semibold text-base text-charcoal">정확한 검수 &amp; 안전 배송</h4>
+                        <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                            고객님 댁의 엘리베이터·출입문 크기를 함께 확인하고, 안전한 보양 작업 후 용달 기사님과 연계해 드립니다.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 네이버 블로그 & 당근 피드 연동 섹션 -->
+    <section id="feeds" class="py-16 sm:py-24 bg-sand/70 border-y border-warmgray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <p class="text-xs font-semibold text-wood uppercase tracking-widest mb-1.5">Social &amp; Archive</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">네이버 블로그 &amp; 당근 피드</h2>
+                    <p class="text-sm text-muted mt-2">방금 들어온 신규 매물 소식과 원목 가구 관리 노하우를 가장 먼저 만나보세요.</p>
+                </div>
+
+                <!-- 피드 출처 탭 -->
+                <div class="inline-flex max-w-full overflow-x-auto no-scrollbar bg-white p-1 rounded-xl border border-warmgray shadow-sm self-start md:self-auto" role="tablist">
+                    <button data-feed="전체" class="feed-tab-btn shrink-0 min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-all bg-charcoal text-white shadow-sm">전체 피드</button>
+                    <button data-feed="blog" class="feed-tab-btn shrink-0 min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-all text-muted hover:text-charcoal">네이버 블로그</button>
+                    <button data-feed="daangn" class="feed-tab-btn shrink-0 min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-all text-muted hover:text-charcoal">당근</button>
+                </div>
+            </div>
+
+            <!-- 향후 자동 연동 대비 안내 배지 -->
+            <div class="mb-8 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/80 border border-warmgray/90 text-xs text-muted">
+                <svg class="w-4 h-4 text-wood shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>※ <strong>네이버 블로그 RSS 피드</strong> 및 <strong>당근 비즈프로필 소식</strong>과 연동되는 영역입니다. (현재는 샘플 데이터로 표시됩니다)</span>
+            </div>
+
+            <!-- 피드 카드 그리드 -->
+            <div id="feed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JS로 동적 렌더링 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 매장 안내 섹션 -->
+    <section id="location" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+            <p class="text-xs font-semibold text-wood uppercase tracking-widest mb-1.5">Showroom</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">매장 안내</h2>
+            <p class="text-sm text-muted mt-2">실물을 직접 보고 결정하고 싶으시다면 언제든 쇼룸을 방문해 주세요.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-warmgray p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- 좌측: 매장 정보 -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h3 class="text-xs font-semibold text-wood uppercase tracking-wider mb-1.5">오시는 길</h3>
+                        <p class="text-base font-medium text-charcoal">대구광역시 북구 칠성가구시장로 2길 15</p>
+                        <p class="text-sm text-muted mt-1">명문가구사 쇼룸 1층</p>
+                    </div>
+                    <div class="border-t border-warmgray pt-5">
+                        <h3 class="text-xs font-semibold text-wood uppercase tracking-wider mb-1.5">영업시간</h3>
+                        <p class="text-base font-medium text-charcoal">화 - 일요일 10:00 ~ 19:00</p>
+                        <p class="text-sm text-muted mt-1">매주 월요일 정기 휴무 (공휴일 정상 영업)</p>
+                    </div>
+                    <div class="border-t border-warmgray pt-5">
+                        <h3 class="text-xs font-semibold text-wood uppercase tracking-wider mb-1.5">픽업 및 배송 안내</h3>
+                        <p class="text-base font-medium text-charcoal">직접 수령 · 용달/화물 배송</p>
+                        <p class="text-sm text-muted mt-1">지역/엘리베이터 유무에 따라 배송비 별도</p>
+                    </div>
+                    <div class="pt-2">
+                        <a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EC%84%B1%EA%B0%80%EA%B5%AC%EC%8B%9C%EC%9E%A5%EB%A1%9C%202%EA%B8%B8%2015" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white text-sm font-semibold transition-colors shadow-sm">
+                            <span class="w-4 h-4 rounded bg-white text-[#03C75A] text-[10px] font-extrabold inline-flex items-center justify-center leading-none">N</span>
+                            네이버 지도로 보기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측: 지도 이미지 링크 영역 -->
+                <div class="lg:col-span-7">
+                    <a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EC%84%B1%EA%B0%80%EA%B5%AC%EC%8B%9C%EC%9E%A5%EB%A1%9C%202%EA%B8%B8%2015"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="네이버 지도에서 명문가구사 위치 보기"
+                       class="group relative block rounded-2xl overflow-hidden border border-warmgray bg-[#EFECE6] h-72 sm:h-80 lg:h-96 shadow-sm">
+                        <img src="https://placehold.co/960x640/EFECE6/2C2A29?text=Naver+Map+Preview"
+                             alt="명문가구사 위치 안내 지도 이미지"
+                             class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                        <div class="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/20 transition-colors"></div>
+                        <span class="absolute bottom-4 right-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/95 text-charcoal text-xs sm:text-sm font-semibold shadow border border-warmgray group-hover:bg-[#03C75A] group-hover:text-white group-hover:border-[#03C75A] transition-colors">
+                            <span class="w-4 h-4 rounded bg-[#03C75A] text-white text-[10px] font-extrabold inline-flex items-center justify-center leading-none group-hover:bg-white group-hover:text-[#03C75A]">N</span>
+                            네이버 지도로 이동
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-charcoal text-ivory/75 py-10 border-t border-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <p class="font-serif text-base font-semibold text-white mb-1">명문가구사</p>
+                <p>대구광역시 북구 칠성가구시장로 2길 15, 1층 | 사업자등록번호: 123-45-67890</p>
+            </div>
+            <p class="text-ivory/50">© 2026 명문가구사. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 토스트 알림 메시지 박스 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 px-5 py-3 rounded-full bg-charcoal text-white text-sm font-medium shadow-xl border border-white/10 max-w-[90vw] text-center">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        /* =========================================================
+         * 1. 데이터 정의 (실제 서비스 시 네이버 블로그 RSS / 당근 연동)
+         * ========================================================= */
+        const FEED_ITEMS = [
+            {
+                id: 101,
+                source: 'daangn',
+                sourceLabel: '당근',
+                date: '2026.12.19',
+                title: '[신규 입고] 따뜻한 무드의 월넛 4인 식탁 세트',
+                excerpt: '오늘 쇼룸에 북미산 월넛 원목 식탁이 입고되었어요. 직접 만져보시면 오일 마감의 부드러운 촉감이 정말 좋습니다.',
+                tag: '#월넛식탁 #명문가구사',
+                bgClass: 'from-[#EFE6D8] to-[#D8C4A8]',
+                iconType: 'table',
+                url: '#feeds'
+            },
+            {
+                id: 102,
+                source: 'blog',
+                sourceLabel: '네이버 블로그',
+                date: '2026.12.16',
+                title: '중고 원목 가구, 겨울철 갈라짐 방지 관리 팁 3가지',
+                excerpt: '난방기 사용이 많아지는 겨울에는 실내 습도 40~50% 유지가 핵심입니다. 집에서 쉽게 하는 오일링 방법을 정리해 드려요.',
+                tag: '가구관리팁',
+                bgClass: 'from-[#E9ECE6] to-[#CFD6C8]',
+                iconType: 'cabinet',
+                url: '#feeds'
+            },
+            {
+                id: 103,
+                source: 'daangn',
+                sourceLabel: '당근',
+                date: '2026.12.14',
+                title: '살균 클리닝 완료! 노르딕 오트밀 패브릭 소파',
+                excerpt: '입고 후 고온 스팀과 습식 클리닝을 2회 진행했습니다. 반려동물이나 아이가 있는 집에서도 안심하고 사용하실 수 있어요.',
+                tag: '#패브릭소파 #대구중고가구',
+                bgClass: 'from-[#F1EBE3] to-[#DFD4C6]',
+                iconType: 'sofa',
+                url: '#feeds'
+            },
+            {
+                id: 104,
+                source: 'blog',
+                sourceLabel: '네이버 블로그',
+                date: '2026.12.10',
+                title: '쇼룸 방문 전 확인하면 좋은 공간 실측 팁 3가지',
+                excerpt: '원하시는 가구가 집에 잘 맞는지 확인하려면 출입문 너비, 엘리베이터 내부 깊이, 배치 공간 길이를 미리 재두시면 좋습니다.',
+                tag: '쇼룸이용팁',
+                bgClass: 'from-[#EAE5DE] to-[#D4CBC0]',
+                iconType: 'bed',
+                url: '#feeds'
+            },
+            {
+                id: 105,
+                source: 'daangn',
+                sourceLabel: '당근',
+                date: '2026.12.07',
+                title: '홈오피스 꾸미기, 시디즈 T50 메쉬 의자 재입고',
+                excerpt: '재택근무하시는 분들이 많이 찾으시는 시디즈 T50 화이트쉘 모델이 들어왔습니다. 착석감 테스트는 쇼룸에서 언제든 가능해요.',
+                tag: '#시디즈 #사무용의자',
+                bgClass: 'from-[#E9E8E5] to-[#D2CFC9]',
+                iconType: 'chair',
+                url: '#feeds'
+            },
+            {
+                id: 106,
+                source: 'blog',
+                sourceLabel: '네이버 블로그',
+                date: '2026.12.02',
+                title: '대구 쇼룸 12월 신규 매물 입고 일정 안내',
+                excerpt: '매주 수요일과 토요일에 신규 매물이 업데이트됩니다. 블로그와 당근 피드에서 가장 먼저 새 매물을 확인하실 수 있습니다.',
+                tag: '쇼룸소식',
+                bgClass: 'from-[#F0E9DE] to-[#DCCAB2]',
+                iconType: 'sofa',
+                url: '#feeds'
+            }
+        ];
+
+        /* =========================================================
+         * 2. 가구 종류별 깔끔한 인라인 SVG 일러스트 생성기
+         * ========================================================= */
+        function getFurnitureSVG(type) {
+            const svgs = {
+                sofa: `
+                    <svg viewBox="0 0 180 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="28" y="34" width="124" height="44" rx="10" fill="#BFA88E"/>
+                        <rect x="38" y="44" width="50" height="32" rx="6" fill="#D5C3AC"/>
+                        <rect x="92" y="44" width="50" height="32" rx="6" fill="#D5C3AC"/>
+                        <rect x="20" y="50" width="16" height="38" rx="7" fill="#9F866B"/>
+                        <rect x="144" y="50" width="16" height="38" rx="7" fill="#9F866B"/>
+                        <rect x="26" y="72" width="128" height="18" rx="5" fill="#8C6D46"/>
+                        <line x1="38" y1="90" x2="34" y2="104" stroke="#5A4634" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="142" y1="90" x2="146" y2="104" stroke="#5A4634" stroke-width="4.5" stroke-linecap="round"/>
+                        <rect x="44" y="48" width="20" height="20" rx="4" transform="rotate(-10 44 48)" fill="#FAF8F5"/>
+                    </svg>`,
+                table: `
+                    <svg viewBox="0 0 180 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="26" y="46" width="22" height="34" rx="4" fill="#BFA88E"/>
+                        <line x1="28" y1="80" x2="26" y2="100" stroke="#6E5332" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="46" y1="80" x2="48" y2="100" stroke="#6E5332" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="132" y="46" width="22" height="34" rx="4" fill="#BFA88E"/>
+                        <line x1="134" y1="80" x2="132" y2="100" stroke="#6E5332" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="152" y1="80" x2="154" y2="100" stroke="#6E5332" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="34" y="54" width="112" height="10" rx="3" fill="#7D5C38"/>
+                        <rect x="42" y="64" width="96" height="6" fill="#63472A"/>
+                        <line x1="50" y1="68" x2="44" y2="104" stroke="#63472A" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="130" y1="68" x2="136" y2="104" stroke="#63472A" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="84" y="34" width="12" height="20" rx="4" fill="#FAF8F5"/>
+                        <circle cx="90" cy="28" r="6" fill="#8C9E7E"/>
+                    </svg>`,
+                cabinet: `
+                    <svg viewBox="0 0 180 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="34" y="28" width="112" height="62" rx="4" fill="#CBB497" stroke="#8C6D46" stroke-width="2.5"/>
+                        <line x1="34" y1="49" x2="146" y2="49" stroke="#8C6D46" stroke-width="2"/>
+                        <line x1="34" y1="70" x2="146" y2="70" stroke="#8C6D46" stroke-width="2"/>
+                        <line x1="90" y1="28" x2="90" y2="90" stroke="#8C6D46" stroke-width="2"/>
+                        <circle cx="62" cy="39" r="2.5" fill="#5A4634"/>
+                        <circle cx="118" cy="39" r="2.5" fill="#5A4634"/>
+                        <circle cx="62" cy="60" r="2.5" fill="#5A4634"/>
+                        <circle cx="118" cy="60" r="2.5" fill="#5A4634"/>
+                        <circle cx="62" cy="80" r="2.5" fill="#5A4634"/>
+                        <circle cx="118" cy="80" r="2.5" fill="#5A4634"/>
+                        <line x1="46" y1="90" x2="42" y2="104" stroke="#6E5332" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="134" y1="90" x2="138" y2="104" stroke="#6E5332" stroke-width="4.5" stroke-linecap="round"/>
+                    </svg>`,
+                bed: `
+                    <svg viewBox="0 0 180 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="28" width="120" height="44" rx="6" fill="#9E7E56"/>
+                        <rect x="26" y="60" width="128" height="24" rx="5" fill="#FAF8F5" stroke="#DDD5C8" stroke-width="1.5"/>
+                        <rect x="44" y="48" width="38" height="14" rx="5" fill="#EDE6DA"/>
+                        <rect x="98" y="48" width="38" height="14" rx="5" fill="#EDE6DA"/>
+                        <path d="M26 66H154V82C154 84.7614 151.761 87 149 87H31C28.2386 87 26 84.7614 26 82V66Z" fill="#C7B299"/>
+                        <rect x="22" y="84" width="136" height="12" rx="3" fill="#7C5C38"/>
+                        <line x1="34" y1="96" x2="34" y2="106" stroke="#5A4634" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="146" y1="96" x2="146" y2="106" stroke="#5A4634" stroke-width="5" stroke-linecap="round"/>
+                    </svg>`,
+                chair: `
+                    <svg viewBox="0 0 180 120" class="w-36 h-24 sm:w-44 sm:h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="74" y="14" width="32" height="10" rx="5" fill="#5A5753"/>
+                        <line x1="90" y1="24" x2="90" y2="32" stroke="#5A5753" stroke-width="4"/>
+                        <rect x="64" y="30" width="52" height="40" rx="10" fill="#8C8881"/>
+                        <rect x="70" y="36" width="40" height="28" rx="6" fill="#A9A49D"/>
+                        <rect x="58" y="72" width="64" height="10" rx="4" fill="#4A4744"/>
+                        <path d="M56 58H64V72" stroke="#4A4744" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M124 58H116V72" stroke="#4A4744" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="90" y1="82" x2="90" y2="98" stroke="#4A4744" stroke-width="5"/>
+                        <path d="M62 104L90 96L118 104" stroke="#4A4744" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="62" cy="107" r="3.5" fill="#2C2A29"/>
+                        <circle cx="90" cy="107" r="3.5" fill="#2C2A29"/>
+                        <circle cx="118" cy="107" r="3.5" fill="#2C2A29"/>
+                    </svg>`
+            };
+            return svgs[type] || svgs.sofa;
+        }
+
+        /* =========================================================
+         * 3. 상태 관리 및 렌더링 함수
+         * ========================================================= */
+        let currentFeedFilter = '전체';
+
+        function renderFeeds() {
+            const filtered = FEED_ITEMS.filter(feed => currentFeedFilter === '전체' || feed.source === currentFeedFilter);
+            const grid = document.getElementById('feed-grid');
+
+            grid.innerHTML = filtered.map(feed => {
+                const isDaangn = feed.source === 'daangn';
+                const iconHtml = isDaangn
+                    ? `<span class="w-4 h-4 rounded-full bg-[#FF6F0F] text-white text-[10px] font-extrabold inline-flex items-center justify-center leading-none">당</span>`
+                    : `<span class="w-4 h-4 rounded bg-[#03C75A] text-white text-[10px] font-extrabold inline-flex items-center justify-center leading-none">N</span>`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-warmgray overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="px-4 py-3 flex items-center justify-between border-b border-warmgray/60">
+                            <div class="flex items-center gap-2">
+                                ${iconHtml}
+                                <span class="text-xs font-semibold text-charcoal">${feed.sourceLabel}</span>
+                            </div>
+                            <span class="text-[11px] text-muted">${feed.date}</span>
+                        </div>
+                        <div class="h-40 bg-gradient-to-br ${feed.bgClass} flex items-center justify-center p-4">
+                            ${getFurnitureSVG(feed.iconType)}
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                            <div>
+                                <span class="inline-block text-[11px] font-medium text-wood mb-1">${feed.tag}</span>
+                                <h3 class="text-sm sm:text-base font-bold text-charcoal leading-snug">${feed.title}</h3>
+                                <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed line-clamp-2">${feed.excerpt}</p>
+                            </div>
+                            <button onclick="showToast('${feed.sourceLabel} 원문 페이지로 연결됩니다.')" class="self-start inline-flex items-center gap-1 text-xs font-semibold text-charcoal hover:text-wood transition-colors pt-1">
+                                원문 보기
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+         * 4. 인터랙션 핸들러 (피드 탭, 토스트, 모바일 메뉴)
+         * ========================================================= */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeeds();
+
+            // 피드 탭 전환
+            document.querySelectorAll('.feed-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFeedFilter = btn.dataset.feed;
+                    document.querySelectorAll('.feed-tab-btn').forEach(b => {
+                        b.className = 'feed-tab-btn shrink-0 min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-all text-muted hover:text-charcoal';
+                    });
+                    btn.className = 'feed-tab-btn shrink-0 min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium transition-all bg-charcoal text-white shadow-sm';
+                    renderFeeds();
+                });
+            });
+
+            // 모바일 메뉴 토글
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
