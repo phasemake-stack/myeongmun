@@ -2,7 +2,7 @@ name: Update Naver Blog Feed
 
 on:
   schedule:
-    - cron: "0 * * * *" # 매시 정각(UTC) 실행
+    - cron: "0 */6 * * *" # 매시 정각(UTC) 실행
   workflow_dispatch: # Actions 탭에서 수동 실행 가능
 
 permissions:
