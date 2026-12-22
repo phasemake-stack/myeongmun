@@ -1,0 +1,31 @@
+{
+  "blogId": "myeongmun_gagusa",
+  "source": "https://rss.blog.naver.com/myeongmun_gagusa.xml?rss=1.0",
+  "updatedAt": "2026-12-22T15:41:59.448Z",
+  "items": [
+    {
+      "title": "test2 4",
+      "link": "https://blog.naver.com/myeongmun_gagusa/224527221356?fromRss=true&trackingCode=rss",
+      "pubDate": "Wed, 23 Dec 2026 00:15:05 +0900",
+      "excerpt": "임시테스트글입니다.",
+      "thumbnail": "https://blogthumb.pstatic.net/MjAyNjEyMjNfMjE0/MDAxNzk3OTUyNDk2MTcw.kPERrw7wbu5M-ShFo2UwhcpPLBfrZhnQzNPaifOybSAg.Ra-ztiXSxivTDFlnhxmRRfQ5dAmBV6K2oVm0633-Hb0g.PNG/%BD%BA%C5%A9%B8%B0%BC%A6_2026-12-22_220840.png?type=s3",
+      "category": "게시판"
+    },
+    {
+      "title": "test2",
+      "link": "https://blog.naver.com/myeongmun_gagusa/224527167491?fromRss=true&trackingCode=rss",
+      "pubDate": "Tue, 22 Dec 2026 23:20:37 +0900",
+      "excerpt": "임시테스트글입니다.",
+      "thumbnail": "",
+      "category": "게시판"
+    },
+    {
+      "title": "test",
+      "link": "https://blog.naver.com/myeongmun_gagusa/224527093141?fromRss=true&trackingCode=rss",
+      "pubDate": "Tue, 22 Dec 2026 22:12:07 +0900",
+      "excerpt": "test",
+      "thumbnail": "",
+      "category": "게시판"
+    }
+  ]
+}
