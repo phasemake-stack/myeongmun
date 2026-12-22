@@ -260,10 +260,7 @@
 
             <!-- 피드 상태 안내 -->
             <div id="feed-status" class="mb-8 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/80 border border-warmgray/90 text-xs text-muted">
-                <svg class="w-4 h-4 text-wood shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>블로그 피드(<code>./blog-feed.json</code>)를 불러오는 중입니다.</span>
+
             </div>
 
             <!-- 피드 카드 그리드 -->
@@ -446,37 +443,33 @@
             }).join('');
         }
 
-        async function loadNaverBlogRss() {
-            const statusEl = document.getElementById('feed-status');
-            const grid = document.getElementById('feed-grid');
+async function loadNaverBlogRss() {
+    const grid = document.getElementById('feed-grid');
 
-            try {
-                const res = await fetch(`${FEED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                const items = Array.isArray(data) ? data : data.items;
+    try {
+        const res = await fetch(`${FEED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : data.items;
 
-                if (Array.isArray(items) && items.length) {
-                    renderBlogCards(items);
-                    const updated = data.updatedAt ? ` (${formatDate(data.updatedAt)} 갱신)` : '';
-                    statusEl.querySelector('span').textContent = `네이버 블로그 피드 ${Math.min(items.length, MAX_BLOG_ITEMS)}건${updated}`;
-                    return;
-                }
-            } catch (_) {}
-
-            statusEl.querySelector('span').textContent = '저장된 피드 파일을 아직 불러오지 못해 블로그 이동 링크만 표시합니다.';
-            grid.innerHTML = `
-                <div class="col-span-full bg-white rounded-2xl border border-warmgray p-8 text-center space-y-3">
-                    <p class="text-sm text-muted">블로그 피드를 불러오지 못했습니다.</p>
-                    <a href="https://blog.naver.com/${NAVER_BLOG_ID}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03C75A] text-white text-sm font-semibold">
-                        네이버 블로그에서 직접 보기 ↗
-                    </a>
-                </div>
-            `;
+        if (Array.isArray(items) && items.length) {
+            renderBlogCards(items);
+            return;
         }
+    } catch (_) {}
+
+    grid.innerHTML = `
+        <div class="col-span-full bg-white rounded-2xl border border-warmgray p-8 text-center space-y-3">
+            <p class="text-sm text-muted">블로그 피드를 불러오지 못했습니다.</p>
+            <a href="https://blog.naver.com/${NAVER_BLOG_ID}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#03C75A] text-white text-sm font-semibold">
+                네이버 블로그에서 직접 보기 ↗
+            </a>
+        </div>
+    `;
+}
 
         document.addEventListener('DOMContentLoaded', () => {
             loadNaverBlogRss();
