@@ -3,7 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>명문가구사 | 좋은 가구에 두 번째 이야기를 담습니다</title>
+    <!-- 기본 검색 노출 (SEO) -->
+    <title>명문가구사 | 대구 칠성가구거리 중고 가구·매장 안내</title>
+    <meta name="description" content="대구 북구 칠성가구시장로에 위치한 명문가구사입니다. 매장 위치, 네이버 지도, 최근 입고 소식과 당근마켓·블로그 링크를 한눈에 확인하세요." />
+    <link rel="canonical" href="https://myeongmun.kro.kr/" />
+    <meta name="naver-site-verification" content="b01effe442cc1e541648ba7e21a12aeb440ef848" />
+
+    <!-- Open Graph (카카오톡·페이스북·블로그 등 SNS 공유 미리보기) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="명문가구사" />
+    <meta property="og:title" content="명문가구사 | 대구 칠성가구거리" />
+    <meta property="og:description" content="대구광역시 북구 칠성가구시장로 2길 15. 매장 안내, 오시는 길, 블로그 최근 소식 및 당근마켓 바로가기." />
+    <meta property="og:url" content="https://myeongmun.kro.kr/" />
+    <meta property="og:image" content="https://myeongmun.kro.kr/thum.png" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- 트위터(X) 카드 공유용 -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="명문가구사 | 대구 칠성가구거리" />
+    <meta name="twitter:description" content="대구 북구 칠성가구시장로 2길 15 명문가구사 공식 안내 페이지입니다." />
+    <meta name="twitter:image" content="https://myeongmun.kro.kr/thum.png" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Noto Sans KR & Noto Serif KR Fonts -->
@@ -312,12 +331,12 @@
 
                 <!-- 우측: 지도 이미지 링크 영역 -->
                 <div class="lg:col-span-7">
-                    <a href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EC%84%B1%EA%B0%80%EA%B5%AC%EC%8B%9C%EC%9E%A5%EB%A1%9%202%EA%B8%B8%2015"
+                    <a href="https://map.naver.com/p/entry/place/16032209?placePath=%252Fhome%253Fentry%253Dplt&searchType=place&lng=126.833169&lat=37.553121&c=17.05,0,0,0,dh"
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="네이버 지도에서 명문가구사 위치 보기"
                        class="group relative block rounded-2xl overflow-hidden border border-warmgray bg-[#EFECE6] h-72 sm:h-80 lg:h-96 shadow-sm">
-                        <img src="https://placehold.co/960x640/EFECE6/2C2A29?text=Naver+Map+Preview"
+                        <img src="map.png"
                              alt="명문가구사 위치 안내 지도 이미지"
                              class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
                         <div class="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/20 transition-colors"></div>
@@ -336,7 +355,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <div class="text-center sm:text-left">
                 <p class="font-serif text-base font-semibold text-white mb-1">명문가구사</p>
-                <p>대구광역시 북구 칠성가구시장로 2길 15, 1층 | 사업자등록번호: 123-45-67890</p>
+                <p>대구광역시 북구 칠성가구시장로 2길 15, 1층 | 사업자등록번호: 504-01-65268</p>
             </div>
             <p class="text-ivory/50">© 2026 명문가구사. All rights reserved.</p>
         </div>
@@ -483,6 +502,14 @@ async function loadNaverBlogRss() {
                 link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
             });
         });
+    </script>
+    <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if(!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "380f4c7024f154";
+        if(window.wcs) {
+        wcs_do();
+        }
     </script>
 </body>
 </html>
